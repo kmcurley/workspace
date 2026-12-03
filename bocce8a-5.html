@@ -412,9 +412,9 @@
 		winnerWeeks = fallbackData.weeks;
 		// --- Load CSV and JSON ---
 		Promise.all([
-		  fetch(fileSchedule + "?ts=" + Date.now()).then(r => r.text()),
-		  fetch(fileStandings + "?ts=" + Date.now()).then(r => r.json()),
-		  fetch(fileTeams + "?ts=" + Date.now()).then(r => r.json()).catch(() => ({teams:[]}))
+		  fetch(fileSchedule, { cache: 'reload' }).then(r => r.text()),
+          fetch(fileStandings, { cache: 'reload' }).then(r => r.json()),
+          fetch(fileTeams, { cache: 'reload' }).then(r => r.json()).catch(() => ({teams:[]}))
 		]).then(([csvText, standingsData, teamsData]) => {
 
 		  teamData = teamsData.teams;
@@ -1352,6 +1352,13 @@
 
 
         // *** 3. Filtering Logic ***
+		
+		function normalizeTeamName(team) {
+			if (team.includes(':')) {
+				return team.split(':')[1].trim();
+			}
+			return team;
+		}	
 
         function filterSchedule() {
             const filterValue = document.getElementById('teamFilter').value;
@@ -1363,10 +1370,13 @@
             //    );
 			selectedTeams[0] = filterValue;
             if (filterValue) {
+			  let teamA = TeamB = " ";
 			  if ( !doubles ) {
-                filteredGames = games.filter(game => 
-                    game.teamA === filterValue || game.teamB === filterValue
-                );
+				filteredGames = filteredGames.filter(game => {
+					const teamA = normalizeTeamName(game.teamA);
+					const teamB = normalizeTeamName(game.teamB);
+					return selectedTeams.includes(teamA) || selectedTeams.includes(teamB);
+				});
 			   } else {
 				filteredGames = games.filter(game => 
                     game.teamA.split(" & ").includes(filterValue) || game.teamB.split(" & ").includes(filterValue)

@@ -1070,7 +1070,7 @@
 					const teamAArray = newTeamA.trim().split(" & ");
 					num = 0;
 					switch (true) {
-						case selectedTeams.includes(teamAArray[0]):
+						case selectedTeams.includes(parseInt(teamAArray[0].replace("Team ", ""), 10)):
 							num = parseInt(teamAArray[0].replace("Team ", ""), 10);
 							teamAColor = ` style="background-color: ${backgroundColors[num]}" `;
 						break;
@@ -1113,19 +1113,49 @@
 			html = `<strong>${gameNumView}</strong><span ${teamAColor} >${newTeamA}</span>${versus}<span ${teamBColor} >${newTeamB}</span>`; 
 			//html = `<strong>${gameNumView}</strong>${newTeamA}${versus}${newTeamB}`; 
 			if (week) {
-				if (week.slice(1).includes(teamANum)) {
-					winnerLoserTab[`Winner ${gameNum}`] = newTeamA;
-					winnerLoserTab[`Loser ${gameNum}`] = newTeamB;
-					html = `<strong>${gameNumView}</strong><span ${teamAColor} class="circleTeam">${newTeamA}</span>${versus}<span ${teamBColor} >${newTeamB}</span>`;
-					//html = `<strong>${gameNumView}</strong><span class="circleTeam">${newTeamA}</span>${versus}${newTeamB}`;
-				  } else if (week.slice(1).includes(teamBNum)) {	
-					winnerLoserTab[`Loser ${gameNum}`] = newTeamA;
-					winnerLoserTab[`Winner ${gameNum}`] = newTeamB;
-					html = `<strong>${gameNumView}</strong><span ${teamAColor} >${newTeamA}</span>${versus}<span ${teamBColor} class="circleTeam">${newTeamB}</span>`;
-					//html = `<strong>${gameNumView}</strong>${newTeamA}${versus}<span class="circleTeam">${newTeamB}</span>`;
-				  } else {
-					html = `<strong>${gameNumView}</strong><span ${teamAColor} >${newTeamA}</span>${versus}<span ${teamBColor} >${newTeamB}</span>`;
-					//html = `<strong>${gameNumView}</strong>${newTeamA}${versus}${newTeamB}`;
+			  if (doubles) {
+					// first split teams 
+					// check one by one if teams won and add circle to winning team
+					// create html
+					let teamAP1 = teamAP2 = teamBP1 = teamBP2 = " ";
+					const teamAArray = newTeamA.trim().split(" & ");
+					if (week.slice(1).includes(parseInt(teamAArray[0].replace("Team ", ""), 10))) {
+						teamAP1=`<span ${teamAColor} class="circleTeam">${teamAArray[0]}</span>`;
+					  }else {
+					    teamAP1 = `<span ${teamAColor}>${teamAArray[0]}</span>`;
+					}
+					if (week.slice(1).includes(parseInt(teamAArray[1].replace("Team ", ""), 10))) {
+						teamAP2=`<span ${teamAColor} class="circleTeam">${teamAArray[1]}</span>`;
+					  }else {
+					    teamAP2 = `<span ${teamAColor}>${teamAArray[1]}</span>`;
+					}
+					const teamBArray = newTeamB.trim().split(" & ");
+					if (week.slice(1).includes(parseInt(teamBArray[0].replace("Team ", ""), 10))) {
+						teamBP1=`<span ${teamAColor} class="circleTeam">${teamBArray[0]}</span>`;
+					  }else {
+					    teamBP1 = `<span ${teamBColor}>${teamBArray[0]}</span>`;
+					}
+					if (week.slice(1).includes(parseInt(teamBArray[1].replace("Team ", ""), 10))) {
+						teamBP2=`<span ${teamBColor} class="circleTeam">${teamBArray[1]}</span>`;
+					  }else {
+					    teamBP2 = `<span ${teamBColor}>${teamBArray[1]}</span>`;
+					}					
+					html = `<strong>${gameNumView}</strong>${teamAP1} & ${teamAP2}${versus}${teamBP1} & ${teamBP2}`;
+			    } else {
+					if (week.slice(1).includes(teamANum)) {
+						winnerLoserTab[`Winner ${gameNum}`] = newTeamA;
+						winnerLoserTab[`Loser ${gameNum}`] = newTeamB;
+						html = `<strong>${gameNumView}</strong><span ${teamAColor} class="circleTeam">${newTeamA}</span>${versus}<span ${teamBColor} >${newTeamB}</span>`;
+						//html = `<strong>${gameNumView}</strong><span class="circleTeam">${newTeamA}</span>${versus}${newTeamB}`;
+					  } else if (week.slice(1).includes(teamBNum)) {	
+						winnerLoserTab[`Loser ${gameNum}`] = newTeamA;
+						winnerLoserTab[`Winner ${gameNum}`] = newTeamB;
+						html = `<strong>${gameNumView}</strong><span ${teamAColor} >${newTeamA}</span>${versus}<span ${teamBColor} class="circleTeam">${newTeamB}</span>`;
+						//html = `<strong>${gameNumView}</strong>${newTeamA}${versus}<span class="circleTeam">${newTeamB}</span>`;
+					  } else {
+						html = `<strong>${gameNumView}</strong><span ${teamAColor} >${newTeamA}</span>${versus}<span ${teamBColor} >${newTeamB}</span>`;
+						//html = `<strong>${gameNumView}</strong>${newTeamA}${versus}${newTeamB}`;
+					}
 				}
 			}
 		if ( "1" === "2" ) {

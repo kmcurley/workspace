@@ -58,10 +58,9 @@
 		"team": 7,
 		"members": [
 		  "Cindy Curley",
-		  "Gary ?",
+		  "Gary Holzsager",
 		  "Glenn Haft (C)",
-		  "Burt Klein",
-		  "Elaine Leeds"
+		  "Burt Klein"
 		]
 	  },
 	  {
@@ -137,6 +136,15 @@
 		  "Myra Slomiak (C)",
 		  "Jeffrey Wachs"
 		]
-	  }
+	  },
+	  {
+		"team": 16,
+		"members": [
+			"Stan Einhorn",
+			"Salma Facio",
+			"Carol Haft",
+			"Stephanie Pessenda (C)"
+		]
+	  }		
 	]
 }
